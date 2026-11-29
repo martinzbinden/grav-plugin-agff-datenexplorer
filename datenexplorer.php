@@ -79,7 +79,7 @@ class DatenexplorerPlugin extends Plugin
             'origins' => (array) $this->cfg('kurz_origins', ['https://apps.graswachstum.ch']),
             'max' => (int) $this->cfg('kurz_max', 50000),
             'limit' => (int) $this->cfg('kurz_limit', 120),
-            'ziele' => (string) $this->cfg('kurz_ziele', '#^/(?:(?:de|fr|it|en)/)?growth(?:/|$)#'),
+            'ziele' => (string) $this->cfg('kurz_ziele', '#^/(?:(?:de|fr|it|en)/)?(?:werkzeuge/datenexplorer|growth)(?:/|$)#'),
         ]);
         $k->behandeln($m[1] ?? '', rtrim($this->grav['uri']->rootUrl(true), '/') . '/' . trim((string) $this->cfg('kurz_pfad', '/g'), '/'));
     }
